@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- 앱 기본 테마 -->
+    <style name="Theme.Project_G" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#07C375</item>
+        <item name="colorPrimaryContainer">#00B362</item>
+        <item name="colorSecondary">@color/teal_200</item>
+
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+
+        <item name="textInputStyle">@style/Widget.Material3.TextInputLayout.OutlinedBox</item>
+        <item name="materialButtonStyle">@style/Widget.Material3.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.Material3.Button.OutlinedButton</item>
+    </style>
+
+    <!-- Settings 화면 전용 오버레이 -->
+    <style name="ThemeOverlay.ZeroPick.Settings" parent="ThemeOverlay.Material3">
+        <item name="materialButtonOutlinedStyle">@style/Widget.ZeroPick.OutlinedButton</item>
+    </style>
+
+    <!-- 아웃라인 버튼(알약) -->
+    <style name="Widget.ZeroPick.OutlinedButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="shapeAppearanceOverlay">@style/Shape.Pill</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="strokeColor">#E0E0E0</item>
+        <item name="backgroundTint">@android:color/white</item>
+        <item name="iconTint">#666666</item>
+        <item name="android:textColor">@android:color/black</item>
+        <item name="android:textSize">12sp</item>
+        <item name="rippleColor">?attr/colorSecondaryContainer</item>
+    </style>
+
+    <!-- 모서리 -->
+    <style name="Shape.Pill">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+
+    <style name="Shape.Round12">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <!-- 레거시 별칭 - 순환 참조 제거 -->
+    <style name="Shape">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <!-- BottomNav 활성 인디케이터 -->
+    <style name="BottomNav.ActiveIndicator">
+        <item name="android:color">#C9FFFFFF</item>
+        <item name="shapeAppearanceOverlay">@style/Shape.Round12</item>
+    </style>
+
+    <!-- 상세 항목 라벨/값 -->
+    <style name="DetailLabel">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textColor">@android:color/darker_gray</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="DetailValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@android:color/black</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAlignment">textEnd</item>
+    </style>
+
+    <!-- BottomNavigationView 공용 스타일 -->
+    <style name="BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <!-- 배경 -->
+        <item name="android:background">@android:color/transparent</item>
+
+        <!-- 아이콘/텍스트/리플 -->
+        <item name="itemIconTint">@color/bottom_nav_icon_color_selector</item>
+        <item name="itemTextColor">@color/bottom_nav_text_color_selector</item>
+        <item name="itemRippleColor">@color/bottom_nav_ripple</item>
+
+        <!-- 크기/라벨/활성 인디케이터 -->
+        <item name="itemIconSize">24dp</item>
+        <item name="labelVisibilityMode">selected</item>
+        <item name="itemActiveIndicatorStyle">@style/BottomNav.ActiveIndicator</item>
+    </style>
+
+
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Project_G</string>
+    <string name="title_home">Home</string>
+    <string name="title_history">History</string>
+    <string name="title_community">Community</string>
+    <string name="title_setting">Setting</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="login_button_text">로그인하기</string>
+    <string name="back">뒤로가기</string>
+
+    <!-- Settings -->
+    <string name="my_activities">내 활동</string>
+    <string name="edit">편집</string>
+    <string name="email">Email</string>
+    <string name="phone">Phone</string>
+    <string name="address">Address</string>
+    <string name="liked_posts">좋아요 글</string>
+    <string name="my_posts">작성한 글</string>
+    <string name="my_comments">댓글단 글</string>
+    <string name="other">Other</string>
+    <string name="payment_method">결제수단</string>
+    <string name="dark_mode">다크모드</string>
+    <string name="app_version">앱 버전</string>
+    <string name="contact_us">문의사항</string>
+
+    <!-- 글쓰기 가이드 -->
+    <string name="writing_guidelines_text">
+        • 욕설, 비방, 인신공격 등 불쾌감을 주는 내용은 작성하지 말아주세요.
+        \n• 홍보성/상업성 글, 도배성 글은 경고 없이 삭제될 수 있습니다.
+        \n• 타인의 저작권을 침해하는 내용을 게시하지 말아주세요.
+    </string>
+
+    <!-- ✅ 커뮤니티 카테고리 -->
+    <string-array name="community_categories">
+        <item>자유</item>
+        <item>질문</item>
+        <item>정보</item>
+        <item>거래</item>
+    </string-array>
+</resources>

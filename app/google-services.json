@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "996525237829",
+    "firebase_url": "https://zeropickchat-default-rtdb.firebaseio.com",
+    "project_id": "zeropickchat",
+    "storage_bucket": "zeropickchat.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:996525237829:android:a6d31e9a0c804da209252c",
+        "android_client_info": {
+          "package_name": "com.example.project_g"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCkT4VUcTPphi5PsHBAJcSECTn28wFuGBM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:996525237829:android:380d5b2fdf39dc0f09252c",
+        "android_client_info": {
+          "package_name": "com.example.zeropick"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCkT4VUcTPphi5PsHBAJcSECTn28wFuGBM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

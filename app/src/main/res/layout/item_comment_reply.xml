@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <View
+        android:id="@+id/start_space"
+        android:layout_width="50dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <ImageView
+        android:id="@+id/ivAvatar"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@drawable/men"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toEndOf="@id/start_space"
+        tools:ignore="ContentDescription" />
+
+    <TextView
+        android:id="@+id/tvAuthor"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="느티나무"
+        android:textStyle="bold"
+        android:textSize="13sp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        app:layout_constraintStart_toEndOf="@id/ivAvatar"
+        app:layout_constraintTop_toTopOf="@id/ivAvatar"
+        app:layout_constraintBottom_toBottomOf="@id/ivAvatar"
+        app:layout_constraintEnd_toStartOf="@id/tvDate"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constrainedWidth="true"/>
+
+    <TextView
+        android:id="@+id/tvTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:text="16:50"
+        android:textColor="#888888"
+        android:textSize="10sp"
+        android:layout_marginEnd="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tvAuthor"
+        app:layout_constraintBottom_toBottomOf="@id/tvAuthor"/>
+
+    <TextView
+        android:id="@+id/tvDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:text="08/08"
+        android:textColor="#888888"
+        android:textSize="10sp"
+        android:layout_marginEnd="5dp"
+        app:layout_constraintEnd_toStartOf="@id/tvTime"
+        app:layout_constraintTop_toTopOf="@id/tvTime"
+        app:layout_constraintBottom_toBottomOf="@id/tvTime"/>
+
+    <TextView
+        android:id="@+id/tvContent"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="대댓글 내용입니다. 이 내용은 여러 줄에 걸쳐서 표시될 수 있으며, 레이아웃이 어떻게 반응하는지 보기 위한 테스트 문장입니다."
+        android:textColor="#222222"
+        android:textSize="13sp"
+        android:lineSpacingExtra="3dp"
+        android:layout_marginTop="4dp"
+        app:layout_constraintTop_toBottomOf="@id/ivAvatar"
+        app:layout_constraintStart_toStartOf="@id/ivAvatar"
+        app:layout_constraintEnd_toEndOf="@id/tvTime" />
+
+    <LinearLayout
+        android:id="@+id/bottom_actions_layout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="6dp"
+        android:gravity="start|center_vertical"
+        app:layout_constraintTop_toBottomOf="@id/tvContent"
+        app:layout_constraintStart_toStartOf="@id/tvContent"
+        app:layout_constraintEnd_toEndOf="@id/tvContent">
+
+        <ImageView
+            android:id="@+id/ivLike"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:src="@drawable/heart"
+            app:tint="#666666"
+            tools:ignore="ContentDescription" />
+
+        <TextView
+            android:id="@+id/tvLikeCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="3"
+            android:textColor="#666666"
+            android:textSize="11sp"
+            android:layout_marginStart="4dp"/>
+
+
+
+        <ImageView
+            android:id="@+id/btnMore"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginStart="10dp"
+            android:src="@drawable/menu_vertical"
+            app:tint="#777777"
+            android:padding="0dp"
+            tools:ignore="ContentDescription" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

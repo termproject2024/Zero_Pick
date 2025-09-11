@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/navigation_home">
+
+    <!-- 홈 -->
+    <fragment
+        android:id="@+id/navigation_home"
+        android:name="com.example.project_g.main.ui.HomeFragment"
+        android:label="@string/title_home"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_home_to_scan"
+            app:destination="@id/scanFragment" />
+    </fragment>
+
+    <!-- 이용내역 -->
+    <fragment
+        android:id="@+id/navigation_history"
+        android:name="com.example.project_g.main.ui.HistoryFragment"
+        android:label="@string/title_history"
+        tools:layout="@layout/fragment_history" />
+
+    <!-- 커뮤니티 -->
+    <fragment
+        android:id="@+id/navigation_community"
+        android:name="com.example.project_g.main.ui.CommunityFragment"
+        android:label="@string/title_community"
+        tools:layout="@layout/fragment_community">
+
+        <!-- ✅ 커뮤니티 → 상세 / 글쓰기 액션 추가 -->
+        <action
+            android:id="@+id/action_community_to_newsPost"
+            app:destination="@id/newsPostFragment" />
+        <action
+            android:id="@+id/action_community_to_writePost"
+            app:destination="@id/writePostFragment" />
+    </fragment>
+
+    <!-- 설정 -->
+    <fragment
+        android:id="@+id/navigation_settings"
+        android:name="com.example.project_g.main.ui.SettingsFragment"
+        android:label="@string/title_setting"
+        tools:layout="@layout/fragment_settings">
+        <action
+            android:id="@+id/action_settings_to_profileEdit"
+            app:destination="@id/profileEditFragment" />
+    </fragment>
+
+    <!-- 프로필 편집 -->
+    <fragment
+        android:id="@+id/profileEditFragment"
+        android:name="com.example.project_g.profile.ui.ProfileEditFragment"
+        android:label="프로필 편집"
+        tools:layout="@layout/fragment_profile_edit" />
+
+    <!-- 🔽 수거신청 플로우 -->
+    <fragment
+        android:id="@+id/scanFragment"
+        android:name="com.example.project_g.pickup.ScanFragment"
+        android:label="Scan"
+        tools:layout="@layout/fragment_scan">
+        <action
+            android:id="@+id/action_scan_to_cart"
+            app:destination="@id/cartFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/cartFragment"
+        android:name="com.example.project_g.pickup.CartFragment"
+        android:label="Cart"
+        tools:layout="@layout/fragment_cart">
+        <action
+            android:id="@+id/action_cart_to_checkout"
+            app:destination="@id/checkoutFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/checkoutFragment"
+        android:name="com.example.project_g.pickup.CheckoutFragment"
+        android:label="Checkout"
+        tools:layout="@layout/fragment_checkout">
+        <action
+            android:id="@+id/action_checkout_to_success"
+            app:destination="@id/successFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/successFragment"
+        android:name="com.example.project_g.pickup.SuccessFragment"
+        android:label="Success"
+        tools:layout="@layout/fragment_success" />
+
+    <!-- ✅ 커뮤니티 상세 / 글쓰기 프래그먼트 노드 등록 -->
+    <fragment
+        android:id="@+id/newsPostFragment"
+        android:name="com.example.project_g.community_features.ui.NewsPostFragment"
+        android:label="Post"
+        tools:layout="@layout/fragment_new_post">
+        <argument
+            android:name="postId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/writePostFragment"
+        android:name="com.example.project_g.community_features.ui.WritePostFragment"
+        android:label="WritePost"
+        tools:layout="@layout/fragment_write_post" />
+</navigation>

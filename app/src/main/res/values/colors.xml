@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="colorPrimary">#4CAF50</color>
+    <color name="colorPrimaryDark">#388E3C</color>
+    <color name="colorAccent">#4CAF50</color>
+    <color name="light_background_blue_green">#E0F2F1</color>
+    <color name="light_gray_edittext_background">#F0F0F0</color>
+    <color name="dark_gray_text">#949494</color>
+    <color name="black_text">#000000</color>
+    <color name="white_text">#FFFFFF</color>
+
+    <!-- 바텀네비 팔레트 -->
+    <color name="bnv_active">#00967D</color>
+    <color name="bnv_inactive_icon">#8A000000</color>
+    <color name="bnv_inactive_text">#99000000</color>
+    <color name="bnv_pill_bg">#1A00967D</color>
+</resources>

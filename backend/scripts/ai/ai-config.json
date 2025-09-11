@@ -1,0 +1,66 @@
+{
+  "model": {
+    "path": "best.pt",
+    "type": "pytorch",
+    "input_size": [640, 640],
+    "confidence_threshold": 0.5
+  },
+  "classes": {
+    "plastic_bottle": {
+      "name": "플라스틱 병",
+      "recyclable": true,
+      "color": "#1f77b4"
+    },
+    "glass_bottle": {
+      "name": "유리병",
+      "recyclable": true,
+      "color": "#ff7f0e"
+    },
+    "can": {
+      "name": "캔",
+      "recyclable": true,
+      "color": "#2ca02c"
+    },
+    "paper": {
+      "name": "종이",
+      "recyclable": true,
+      "color": "#d62728"
+    },
+    "cardboard": {
+      "name": "골판지",
+      "recyclable": true,
+      "color": "#9467bd"
+    },
+    "organic_waste": {
+      "name": "음식물 쓰레기",
+      "recyclable": false,
+      "color": "#8c564b"
+    },
+    "electronic_waste": {
+      "name": "전자제품",
+      "recyclable": true,
+      "color": "#e377c2"
+    },
+    "textile": {
+      "name": "섬유",
+      "recyclable": true,
+      "color": "#7f7f7f"
+    },
+    "other": {
+      "name": "기타",
+      "recyclable": false,
+      "color": "#bcbd22"
+    }
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8000,
+    "debug": true,
+    "max_file_size": "16MB"
+  },
+  "processing": {
+    "auto_delete_temp_files": false,
+    "save_analysis_results": true,
+    "log_level": "INFO"
+  }
+}
