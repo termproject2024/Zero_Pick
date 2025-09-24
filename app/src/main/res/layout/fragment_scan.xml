@@ -1,30 +1,261 @@
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:fillViewport="true">
 
-    <androidx.camera.view.PreviewView
-        android:id="@+id/previewView"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
 
-    <!-- 가운데 스캔 가이드 -->
-    <FrameLayout
-        android:layout_width="260dp"
-        android:layout_height="340dp"
-        android:layout_gravity="center">
-        <View android:layout_width="match_parent" android:layout_height="2dp" android:layout_gravity="top" android:background="#70FFFFFF"/>
-        <View android:layout_width="2dp" android:layout_height="match_parent" android:layout_gravity="start" android:background="#70FFFFFF"/>
-        <View android:layout_width="match_parent" android:layout_height="2dp" android:layout_gravity="bottom" android:background="#70FFFFFF"/>
-        <View android:layout_width="2dp" android:layout_height="match_parent" android:layout_gravity="end" android:background="#70FFFFFF"/>
-    </FrameLayout>
+        <!-- 제목 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="폐기물 수거 신청"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/black"
+            android:gravity="center"
+            android:layout_marginBottom="24dp" />
 
-    <!-- 촬영 버튼 -->
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/btnCapture"
-        android:layout_width="72dp"
-        android:layout_height="72dp"
-        android:layout_gravity="center|bottom"
-        android:layout_marginBottom="24dp"
-        app:srcCompat="@android:drawable/ic_menu_camera" />
-</FrameLayout>
+        <!-- 안내 텍스트 -->
+        <TextView
+            android:id="@+id/textViewInstructions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="폐기물 사진을 촬영하거나 갤러리에서 선택하여 AI 분석을 받아보세요."
+            android:textSize="16sp"
+            android:textColor="@android:color/darker_gray"
+            android:gravity="center"
+            android:layout_marginBottom="24dp" />
+
+        <!-- 이미지 선택 버튼 (갤럭시 스타일) -->
+        <LinearLayout
+            android:id="@+id/layoutImageSelector"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="20dp"
+            android:background="@drawable/rounded_white_background"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_marginBottom="24dp">
+
+            <ImageView
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:src="@drawable/ic_camera"
+                android:background="@drawable/green_circle"
+                android:padding="16dp"
+                android:layout_gravity="center_vertical" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="16dp"
+                android:layout_gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="이미지 선택"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/black" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="카메라로 촬영하거나 갤러리에서 선택"
+                    android:textSize="14sp"
+                    android:textColor="@android:color/darker_gray"
+                    android:layout_marginTop="4dp" />
+
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_arrow_right"
+                android:layout_gravity="center_vertical"
+                android:alpha="0.5" />
+
+        </LinearLayout>
+
+        <!-- 촬영된 이미지 -->
+        <ImageView
+            android:id="@+id/imageViewCaptured"
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            android:scaleType="centerCrop"
+            android:background="#F5F5F5"
+            android:visibility="gone"
+            android:layout_marginBottom="16dp" />
+
+        <!-- 분석 버튼 -->
+        <Button
+            android:id="@+id/buttonAnalyze"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="AI 분석 시작"
+            android:backgroundTint="#FF9800"
+            android:textColor="@android:color/white"
+            android:visibility="gone"
+            android:layout_marginBottom="16dp" />
+
+        <!-- 로딩 프로그레스바 -->
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone"
+            android:layout_marginBottom="16dp" />
+
+        <!-- 분석 결과 -->
+        <LinearLayout
+            android:id="@+id/layoutAnalysisResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/rounded_white_background"
+            android:padding="16dp"
+            android:visibility="gone"
+            android:layout_marginBottom="16dp">
+
+            <!-- 폐기물 정보 헤더 -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📋 폐기물 정보"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@android:color/black"
+                android:layout_marginBottom="12dp" />
+
+            <!-- 폐기물 이름 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:layout_width="80dp"
+                    android:layout_height="wrap_content"
+                    android:text="이름:"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/darker_gray" />
+
+                <TextView
+                    android:id="@+id/textViewWasteName"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="플라스틱 병"
+                    android:textSize="14sp"
+                    android:textColor="@android:color/black" />
+
+            </LinearLayout>
+
+            <!-- 크기 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:layout_width="80dp"
+                    android:layout_height="wrap_content"
+                    android:text="크기:"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/darker_gray" />
+
+                <TextView
+                    android:id="@+id/textViewWasteSize"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="중형"
+                    android:textSize="14sp"
+                    android:textColor="@android:color/black" />
+
+            </LinearLayout>
+
+            <!-- 가격 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:layout_width="80dp"
+                    android:layout_height="wrap_content"
+                    android:text="가격:"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/darker_gray" />
+
+                <TextView
+                    android:id="@+id/textViewWastePrice"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="3,000원"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#4CAF50" />
+
+            </LinearLayout>
+
+            <!-- AI 분석 상세 정보 -->
+            <TextView
+                android:id="@+id/textViewAnalysisDetails"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textColor="@android:color/darker_gray"
+                android:layout_marginTop="8dp"
+                android:background="#F5F5F5"
+                android:padding="8dp" />
+
+        </LinearLayout>
+
+        <!-- 재촬영 버튼 -->
+        <Button
+            android:id="@+id/buttonRetake"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="다시 촬영"
+            android:backgroundTint="#9E9E9E"
+            android:textColor="@android:color/white"
+            android:visibility="gone"
+            android:layout_marginBottom="16dp" />
+
+        <!-- 결제 버튼 -->
+        <Button
+            android:id="@+id/buttonPayment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="💳 결제하기"
+            android:backgroundTint="#4CAF50"
+            android:textColor="@android:color/white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            android:layout_marginBottom="8dp" />
+
+
+    </LinearLayout>
+
+</ScrollView>

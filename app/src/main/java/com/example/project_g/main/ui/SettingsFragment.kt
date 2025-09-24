@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
@@ -94,13 +95,18 @@ class SettingsFragment : Fragment() {
 
         // 프로필 편집 → ProfileEditFragment (NavController 사용)
         btnEdit.setOnClickListener {
-            val args = bundleOf(
-                "email" to tvEmail.text.toString(),
-                "nickname" to tvNickname.text.toString(),
-                "phone" to tvPhone.text.toString(),
-                "address" to tvAddress.text.toString()
-            )
-            findNavController().navigate(R.id.action_settings_to_profileEdit, args)
+            try {
+                val args = bundleOf(
+                    "email" to tvEmail.text.toString(),
+                    "nickname" to tvNickname.text.toString(),
+                    "phone" to tvPhone.text.toString(),
+                    "address" to tvAddress.text.toString()
+                )
+                findNavController().navigate(R.id.action_settings_to_profileEdit, args)
+            } catch (e: Exception) {
+                android.util.Log.e("SettingsFragment", "프로필 편집 네비게이션 오류", e)
+                Toast.makeText(requireContext(), "프로필 편집 화면을 열 수 없습니다.", Toast.LENGTH_SHORT).show()
+            }
         }
 
         // ✅ 결제수단 관리 버튼 → 카드 목록 화면으로

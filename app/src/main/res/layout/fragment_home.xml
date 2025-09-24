@@ -81,57 +81,6 @@ android:orientation="vertical">
         tools:ignore="MissingDefaultResource" />
 </androidx.cardview.widget.CardView>
 
-<!-- AI Analysis Card -->
-<androidx.cardview.widget.CardView
-    android:id="@+id/ai_analysis_card"
-    android:layout_width="match_parent"
-    android:layout_height="120dp"
-    android:layout_marginStart="16dp"
-    android:layout_marginTop="16dp"
-    android:layout_marginEnd="16dp"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="4dp">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="horizontal"
-        android:padding="16dp"
-        android:gravity="center_vertical"
-        android:background="@drawable/gradient_green">
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="🤖 AI 폐기물 분석"
-                android:textColor="#FFFFFF"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="사진으로 폐기물 분류하기"
-                android:textColor="#E8F5E8"
-                android:textSize="14sp" />
-        </LinearLayout>
-
-        <ImageView
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:src="@drawable/ic_camera"
-            android:background="@drawable/circle_white_background"
-            android:padding="12dp"
-            tools:ignore="ContentDescription" />
-    </LinearLayout>
-</androidx.cardview.widget.CardView>
 
 <!-- notices -->
 <LinearLayout

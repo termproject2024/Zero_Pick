@@ -26,14 +26,23 @@ class SuccessFragment : Fragment(), HideBottomNav {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.txtMsg.text = "결제가 완료되었습니다."
+        binding.txtMsg.text = "수거신청이 완료되었습니다."
 
         binding.btnGoHistory.setOnClickListener {
-            // (선택) 백스택 비우고
-            requireActivity().supportFragmentManager.popBackStack(null, 1)
-
-            // ✅ 하단 탭을 '이용내역'으로 선택 → MainActivity가 HistoryFragment로 교체
-            (activity as? MainActivity)?.selectTab(R.id.navigation_history)
+            android.util.Log.d("SuccessFragment", "이용내역 버튼 클릭")
+            
+            // 가장 간단한 방법: 뒤로가기로 이전 화면으로 돌아가기
+            try {
+                if (isAdded && activity != null) {
+                    android.util.Log.d("SuccessFragment", "뒤로가기 실행")
+                    parentFragmentManager.popBackStack()
+                } else {
+                    android.util.Log.e("SuccessFragment", "Fragment가 추가되지 않음")
+                }
+            } catch (e: Exception) {
+                android.util.Log.e("SuccessFragment", "뒤로가기 실패", e)
+                e.printStackTrace()
+            }
         }
     }
 

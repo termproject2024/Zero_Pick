@@ -8,7 +8,6 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.example.project_g.databinding.FragmentHomeBinding
 import com.example.project_g.pickup.ScanFragment
-import com.example.project_g.application.ui.CameraCaptureFragment
 
 class HomeFragment : Fragment() {
 
@@ -26,14 +25,9 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(v: View, savedInstanceState: Bundle?) {
         super.onViewCreated(v, savedInstanceState)
 
-        // ✅ 수거신청 카드 클릭 → 스캔 화면으로 push
+        // ✅ 수거신청 카드 클릭 → 스캔 화면으로 push (이제 AI 분석 포함)
         binding.requestCard.setOnClickListener {
             (activity as? MainActivity)?.pushFragment(ScanFragment())
-        }
-
-        // ✅ AI 분석 카드 클릭 → 카메라 캡처 화면으로 push
-        binding.aiAnalysisCard.setOnClickListener {
-            (activity as? MainActivity)?.pushFragment(CameraCaptureFragment())
         }
 
         binding.noticesMore.setOnClickListener {

@@ -1,6 +1,7 @@
 package com.example.project_g.application.ui
 
 import android.Manifest
+import android.app.Dialog
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -88,12 +89,9 @@ class CameraCaptureFragment : Fragment() {
     }
     
     private fun setupClickListeners() {
-        binding.buttonTakePhoto.setOnClickListener {
-            checkCameraPermissionAndOpen()
-        }
-        
-        binding.buttonSelectFromGallery.setOnClickListener {
-            pickImageLauncher.launch("image/*")
+        // 갤럭시 스타일 이미지 선택 버튼
+        binding.layoutImageSelector.setOnClickListener {
+            showImagePickerDialog()
         }
         
         binding.buttonAnalyze.setOnClickListener {
@@ -105,6 +103,31 @@ class CameraCaptureFragment : Fragment() {
         binding.buttonRetake.setOnClickListener {
             resetCamera()
         }
+    }
+    
+    private fun showImagePickerDialog() {
+        val dialog = Dialog(requireContext())
+        dialog.setContentView(R.layout.dialog_image_picker)
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        
+        // 카메라 옵션
+        dialog.findViewById<View>(R.id.layoutCamera).setOnClickListener {
+            dialog.dismiss()
+            checkCameraPermissionAndOpen()
+        }
+        
+        // 갤러리 옵션
+        dialog.findViewById<View>(R.id.layoutGallery).setOnClickListener {
+            dialog.dismiss()
+            pickImageLauncher.launch("image/*")
+        }
+        
+        // 취소 버튼
+        dialog.findViewById<View>(R.id.buttonCancel).setOnClickListener {
+            dialog.dismiss()
+        }
+        
+        dialog.show()
     }
     
     private fun observeViewModel() {

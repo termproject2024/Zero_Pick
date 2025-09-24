@@ -52,61 +52,77 @@ class PaymentDetailBottomSheet : BottomSheetDialogFragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        val args = requireArguments()
+        try {
+            android.util.Log.d("PaymentDetailBottomSheet", "onViewCreated 시작")
+            val args = requireArguments()
 
-        val amount           = args.getLong(KEY_AMOUNT)
-        val paidAtMillis     = args.getLong(KEY_PAID_AT)
-        val pickupSchedule   = args.getLong(KEY_PICKUP_SCHEDULE, -1L).takeIf { it > 0L }
+            val amount           = args.getLong(KEY_AMOUNT)
+            val paidAtMillis     = args.getLong(KEY_PAID_AT)
+            val pickupSchedule   = args.getLong(KEY_PICKUP_SCHEDULE, -1L).takeIf { it > 0L }
 
-        val productName      = args.getString(KEY_PRODUCT_NAME).orEmpty()
-        val quantity         = args.getInt(KEY_QUANTITY)
-        val productAmount    = args.getLong(KEY_PRODUCT_AMOUNT)
+            val productName      = args.getString(KEY_PRODUCT_NAME).orEmpty()
+            val quantity         = args.getInt(KEY_QUANTITY)
+            val productAmount    = args.getLong(KEY_PRODUCT_AMOUNT)
 
-        val orderId          = args.getString(KEY_ORDER_ID).orEmpty()
-        val pickupId         = args.getString(KEY_PICKUP_ID).orEmpty()
-        val pickupPlace      = args.getString(KEY_PICKUP_PLACE).orEmpty()
+            val orderId          = args.getString(KEY_ORDER_ID).orEmpty()
+            val pickupId         = args.getString(KEY_PICKUP_ID).orEmpty()
+            val pickupPlace      = args.getString(KEY_PICKUP_PLACE).orEmpty()
 
-        val applicantName    = args.getString(KEY_APPLICANT).orEmpty()
-        val address          = args.getString(KEY_ADDRESS).orEmpty()
-        val phone            = args.getString(KEY_PHONE).orEmpty()
+            val applicantName    = args.getString(KEY_APPLICANT).orEmpty()
+            val address          = args.getString(KEY_ADDRESS).orEmpty()
+            val phone            = args.getString(KEY_PHONE).orEmpty()
 
-        val fallbackMethod   = args.getString(KEY_METHOD_FALLBACK)
+            val fallbackMethod   = args.getString(KEY_METHOD_FALLBACK)
 
-        // 상단 상태
-        binding.tvStatus.text = "결제가 완료되었어요!"
-        binding.tvPickupSchedule.text = pickupSchedule?.let {
-            "수거 예정: ${dayMonthFmt.format(Date(it))}"
-        } ?: "수거 예정: -"
+            // 상단 상태
+            binding.tvStatus.text = "결제가 완료되었어요!"
+            binding.tvPickupSchedule.text = pickupSchedule?.let {
+                "수거 예정: ${dayMonthFmt.format(Date(it))}"
+            } ?: "수거 예정: -"
 
-        // 결제 정보
-        binding.tvAmount.text = "${moneyFmt.format(amount)}원"
-        val selected = runCatching { PaymentStore.getSelectedCard(requireContext()) }.getOrNull()
-        binding.tvMethod.text = when {
-            selected != null -> {
-                val label = selected.label?.takeIf { it.isNotBlank() }
-                val brand = selected.brand.ifBlank { "카드" }
-                val last4 = selected.last4.ifBlank { "****" }
-                if (label != null) "$label (${brand} •••• $last4)" else "${brand} •••• $last4"
+            // 결제 정보
+            binding.tvAmount.text = "${moneyFmt.format(amount)}원"
+            
+            // 안전한 Context 사용
+            val context = context
+            val selected = if (context != null) {
+                runCatching { PaymentStore.getSelectedCard(context) }.getOrNull()
+            } else {
+                null
             }
-            !fallbackMethod.isNullOrBlank() -> fallbackMethod
-            else -> "결제수단 없음"
+            
+            binding.tvMethod.text = when {
+                selected != null -> {
+                    val label = selected.label?.takeIf { it.isNotBlank() }
+                    val brand = selected.brand.ifBlank { "카드" }
+                    val last4 = selected.last4.ifBlank { "****" }
+                    if (label != null) "$label (${brand} •••• $last4)" else "${brand} •••• $last4"
+                }
+                !fallbackMethod.isNullOrBlank() -> fallbackMethod
+                else -> "결제수단 없음"
+            }
+            binding.tvPaidAt.text = dateTimeFmt.format(Date(paidAtMillis))
+
+            // 주문 상품
+            binding.tvProductName.text = productName
+            binding.tvQuantity.text = "${quantity}개"
+            binding.tvProductAmount.text = "${moneyFmt.format(productAmount)}원"
+
+            // 수거 정보
+            binding.tvOrderId.text = orderId
+            binding.tvPickupId.text = pickupId
+            binding.tvPickupPlace.text = pickupPlace
+
+            // 신청자
+            binding.tvApplicant.text = applicantName
+            binding.tvAddress.text = address
+            binding.tvPhone.text = phone
+            
+            android.util.Log.d("PaymentDetailBottomSheet", "onViewCreated 완료")
+        } catch (e: Exception) {
+            android.util.Log.e("PaymentDetailBottomSheet", "onViewCreated 오류", e)
+            e.printStackTrace()
         }
-        binding.tvPaidAt.text = dateTimeFmt.format(Date(paidAtMillis))
-
-        // 주문 상품
-        binding.tvProductName.text = productName
-        binding.tvQuantity.text = "${quantity}개"
-        binding.tvProductAmount.text = "${moneyFmt.format(productAmount)}원"
-
-        // 수거 정보
-        binding.tvOrderId.text = orderId
-        binding.tvPickupId.text = pickupId
-        binding.tvPickupPlace.text = pickupPlace
-
-        // 신청자
-        binding.tvApplicant.text = applicantName
-        binding.tvAddress.text = address
-        binding.tvPhone.text = phone
     }
 
     override fun onDestroyView() {

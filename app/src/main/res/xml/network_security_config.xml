@@ -10,6 +10,9 @@
         <domain includeSubdomains="false">192.168.1.26</domain>
         <domain includeSubdomains="false">192.168.1.100</domain>
         <domain includeSubdomains="false">192.168.0.100</domain>
+        <domain includeSubdomains="false">192.168.124.236</domain>
+        <domain includeSubdomains="false">192.168.65.24</domain>
+        <domain includeSubdomains="false">192.168.64.46</domain>
     </domain-config>
     
     <!-- 기본적으로는 HTTPS만 허용 -->

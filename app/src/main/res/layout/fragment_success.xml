@@ -18,7 +18,7 @@
         android:id="@+id/txtMsg"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="결제가 완료되었습니다."
+        android:text="수거신청이 완료되었습니다."
         android:textSize="18sp"
         android:layout_marginTop="12dp" />
 

@@ -44,8 +44,9 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/title_text" />
 
+    <!-- Toss Payments 카드 -->
     <com.google.android.material.card.MaterialCardView
-        android:id="@+id/visa_card"
+        android:id="@+id/toss_card"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
@@ -64,90 +65,38 @@
             android:padding="16dp">
 
             <TextView
-                android:id="@+id/visa_bank_name"
+                android:id="@+id/toss_bank_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Abbyn Bank"
+                android:text="토스페이먼츠"
                 android:textColor="@color/black"
                 android:textSize="16sp"
+                android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
-                android:id="@+id/visa_card_number"
+                android:id="@+id/toss_card_number"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:text="•••• 8910"
+                android:text="간편결제"
                 android:textColor="@color/black"
                 android:textSize="16sp"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toEndOf="@id/visa_bank_name"
+                app:layout_constraintStart_toEndOf="@id/toss_bank_name"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <View
-                android:id="@+id/visa_selected_indicator"
+                android:id="@+id/toss_selected_indicator"
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:background="@drawable/green_circle"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
 
-    </com.google.android.material.card.MaterialCardView>
-
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/haski_card"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="8dp"
-        app:cardCornerRadius="8dp"
-        app:cardElevation="0dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/visa_card"
-        app:strokeColor="#E0E0E0"
-        app:strokeWidth="2dp">
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="16dp">
-
-            <TextView
-                android:id="@+id/haski_bank_name"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Haski Bank"
-                android:textColor="@color/black"
-                android:textSize="16sp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <TextView
-                android:id="@+id/haski_card_number"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="•••• 8910"
-                android:textColor="@color/black"
-                android:textSize="16sp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toEndOf="@id/haski_bank_name"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <View
-                android:id="@+id/haski_unselected_indicator"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:background="@drawable/gray_circle"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </com.google.android.material.card.MaterialCardView>
 
@@ -162,7 +111,7 @@
         android:textSize="18sp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/haski_card" />
+        app:layout_constraintTop_toBottomOf="@id/toss_card" />
 
     <TextView
         android:id="@+id/address_label"

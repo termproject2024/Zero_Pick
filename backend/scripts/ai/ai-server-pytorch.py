@@ -40,7 +40,7 @@ FURNITURE_STANDARDS = {
             '대형': 4000
         }
     },
-    '가구류_수납장': {
+    '가구류_서랍장': {
         'standard_heights': [80, 120, 180, 200],
         'standard_widths': [60, 80, 100, 120],
         'height_range': (50, 250),
@@ -130,8 +130,8 @@ def estimate_furniture_size(width_px, height_px, label, depth_cm, img_width):
         depth_cm = width_cm * 0.85
         confidence = 0.8
         
-    elif label == '가구류_수납장':
-        standards = FURNITURE_STANDARDS['가구류_수납장']
+    elif label == '가구류_서랍장':
+        standards = FURNITURE_STANDARDS['가구류_서랍장']
         
         if aspect_ratio < 0.5:
             estimated_height = 180
@@ -180,7 +180,7 @@ def convert_pixels_to_cm(pixels, distance_cm, focal_px=1000):
 def classify_size(w, h, d, label=None):
     volume = w * h * d
     
-    if label and label in ['가구류_의자', '가구류_수납장']:
+    if label and label in ['가구류_의자', '가구류_서랍장']:
         if volume > 2000000:
             return "대형"
         elif volume > 50000:
@@ -215,15 +215,15 @@ def get_furniture_suggestions(label, size_info):
             suggestions.append(f"💰 처리 비용: {disposal_fee:,}원")
             suggestions.append("수거 스티커를 구매하여 부착 후 지정일에 배출하세요.")
         
-    elif label == '가구류_수납장':
-        suggestions.append("🗄️ 수납장 처리 방법:")
+    elif label == '가구류_서랍장':
+        suggestions.append("🗄️ 서랍장 처리 방법:")
         suggestions.append("대형폐기물로 분류됩니다.")
         suggestions.append("관할 구청이나 동주민센터에 신고하세요.")
         suggestions.append(f"💰 처리 비용: {disposal_fee:,}원")
         suggestions.append("수거 스티커를 구매하여 부착 후 지정일에 배출하세요.")
         
         if size_info.get('width_cm', 0) > 100 or size_category == '대형':
-            suggestions.append("⚠️ 큰 수납장은 해체 후 배출을 권장합니다.")
+            suggestions.append("⚠️ 큰 서랍장은 해체 후 배출을 권장합니다.")
             suggestions.append("해체 시 여러 조각으로 나누면 비용을 절약할 수 있습니다.")
     else:
         suggestions.append("🗑️ 일반 쓰레기로 분류됩니다.")
@@ -344,7 +344,7 @@ def analyze_image():
                     depth_cm = convert_depth_to_distance(float(np.median(center_region)))
 
             # 가구별 크기 추정 적용
-            if label in ['가구류_의자', '가구류_수납장']:
+            if label in ['가구류_의자', '가구류_서랍장']:
                 size_result = estimate_furniture_size(width_px, height_px, label, depth_cm, img_np.shape[1])
                 width_cm = size_result['width_cm']
                 height_cm = size_result['height_cm'] 

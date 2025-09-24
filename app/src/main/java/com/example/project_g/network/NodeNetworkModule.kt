@@ -9,7 +9,7 @@ import java.util.concurrent.TimeUnit
 object NodeNetworkModule {
     
     // Node 서버 URL - 실제 기기용으로 변경
-    private const val BASE_URL = "http://192.168.1.26:3001/api/" // 실제 기기에서 PC 접근용
+    private const val BASE_URL = "http://192.168.64.46:3001/api/" // 실제 기기에서 PC 접근용
     
     // 에뮬레이터에서 테스트할 때는 아래 주소로 변경하세요
     // private const val BASE_URL = "http://10.0.2.2:3001/api/" // Android 에뮬레이터에서 localhost 접근용

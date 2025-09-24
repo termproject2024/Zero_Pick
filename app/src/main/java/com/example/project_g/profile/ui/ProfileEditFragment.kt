@@ -55,7 +55,15 @@ class ProfileEditFragment : Fragment(R.layout.fragment_profile_edit), HideBottom
         progress = view.findViewById(R.id.progress)
 
         // 툴바 뒤로가기
-        toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
+        toolbar.setNavigationOnClickListener { 
+            try {
+                findNavController().navigateUp()
+            } catch (e: Exception) {
+                android.util.Log.e("ProfileEditFragment", "툴바 네비게이션 오류", e)
+                // 네비게이션 실패 시 액티비티 종료로 대체
+                activity?.finish()
+            }
+        }
 
         // 인자(설정 화면에서 전달) 우선 사용하고, 필요시 서버 fetch
         val argEmail = arguments?.getString("email").orEmpty()
@@ -117,12 +125,19 @@ class ProfileEditFragment : Fragment(R.layout.fragment_profile_edit), HideBottom
             if (hosu.isNotEmpty()) put("hosu", hosu)
         }
 
-        db.collection("users").document(uid).update(updates as Map<String, Any>)
+        db.collection("users").document(uid).update(updates)
             .addOnSuccessListener {
                 Toast.makeText(requireContext(), "저장되었습니다.", Toast.LENGTH_SHORT).show()
-                findNavController().navigateUp() // Settings로 복귀
+                try {
+                    findNavController().navigateUp() // Settings로 복귀
+                } catch (e: Exception) {
+                    android.util.Log.e("ProfileEditFragment", "네비게이션 오류", e)
+                    // 네비게이션 실패 시 액티비티 종료로 대체
+                    activity?.finish()
+                }
             }
             .addOnFailureListener { e ->
+                android.util.Log.e("ProfileEditFragment", "프로필 저장 실패", e)
                 Toast.makeText(requireContext(), "저장 실패: ${e.message}", Toast.LENGTH_SHORT).show()
             }
             .addOnCompleteListener { progress(false) }

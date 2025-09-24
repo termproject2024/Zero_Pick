@@ -41,7 +41,14 @@ class CartFragment : Fragment(), HideBottomNav {
 
         // 뒤로가기
         binding.btnBack.setOnClickListener {
-            requireActivity().onBackPressedDispatcher.onBackPressed()
+            try {
+                if (isAdded && activity != null) {
+                    parentFragmentManager.popBackStack()
+                }
+            } catch (e: Exception) {
+                android.util.Log.e("CartFragment", "뒤로가기 실패", e)
+                requireActivity().onBackPressedDispatcher.onBackPressed()
+            }
         }
 
         // 스캔 추가 → 스캔 화면으로 이동 (NavController X)
